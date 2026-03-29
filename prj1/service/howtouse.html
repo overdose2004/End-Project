@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วิธีการใช้งาน | UP Shuttle Connect</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f0ff;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #7b2cbf;
+        }
+
+        .menu a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 30px;
+        }
+
+        h2 {
+            color: #5a189a;
+            text-align: center;
+        }
+
+        /* ===== การ์ดขั้นตอน (ทั้งกรอบจะเด้ง) ===== */
+        .step {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+            cursor: pointer;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+
+        /* เลขขั้นตอน */
+        .step-number {
+            background: #7b2cbf;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        /* ====== เอฟเฟกต์เด้ง (ทั้งกรอบ) ====== */
+        @keyframes cardBounce {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            60% {
+                transform: translateY(-10px) scale(1.03);
+            }
+
+            80% {
+                transform: translateY(-6px) scale(0.99);
+            }
+
+            100% {
+                transform: translateY(-8px) scale(1.02);
+            }
+        }
+
+        .step:hover {
+            animation: cardBounce .35s ease-out forwards;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-left: 5px solid #7b2cbf;
+        }
+
+        /* ===================================== */
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+
+        @media(max-width:900px) {
+            .step {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo">UP Shuttle Connect</div>
+        <div class="menu">
+            <a href="../main/main.html">หน้าแรก</a>
+            <a href="callcar.html">เรียกรถ</a>
+            <a href="#">ติดต่อเรา</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2>📘 วิธีการใช้งาน UP Shuttle Connect</h2>
+
+        <a href="../service/howtouse/howtologin.html" style="text-decoration:none; color:inherit;">
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>เข้าสู่ระบบ / สมัครสมาชิก</h3>
+                    <p>เข้าสู่ระบบด้วยอีเมล หรือ Facebook</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="../service/howtouse/howtocall.html" style="text-decoration:none; color:inherit;">
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>กรอกจุดรับ - จุดส่ง</h3>
+                    <p>ใส่สถานที่รับและปลายทาง</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="../service/howtouse/howtochoosecar.html" style="text-decoration:none; color:inherit;">
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>เลือกประเภทรถ</h3>
+                    <p>รถเก๋ง, SUV, รถตู้ หรือมอเตอร์ไซค์</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="../service/howtouse/howtochoosedriver.html" style="text-decoration:none; color:inherit;">
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>เลือกคนขับ</h3>
+                    <p>ดูชื่อ อายุ เพศ ชนิดรถ และระยะห่าง</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="../service/howtouse/howtocheckcost.html" style="text-decoration:none; color:inherit;">
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <h3>ตรวจสอบราคา</h3>
+                    <p>ระบบแสดงราคาก่อนยืนยัน</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="../service/howtouse/howtopay.html" style="text-decoration:none; color:inherit;">
+            <div class="step">
+                <div class="step-number">6</div>
+                <div class="step-content">
+                    <h3>เลือกวิธีชำระเงิน</h3>
+                    <p>บัตร / พร้อมเพย์ / เงินสด / E-Wallet</p>
+                </div>
+            </div>
+        </a>
+
+        <a href="../service/howtouse/howtoconfirm.html" style="text-decoration:none; color:inherit;">
+            <div class="step">
+                <div class="step-number">7</div>
+                <div class="step-content">
+                    <h3>ยืนยันการเรียกรถ</h3>
+                    <p>กดยืนยันและรอคนขับ</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="footer">© 2025 UP Shuttle Connect — โปรเจกต์เรียกรถออนไลน์</div>
+
+</body>
+
+</html>

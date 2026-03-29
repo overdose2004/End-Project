@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ติดต่อเรา | RideNow</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#f3eaff;
+    }
+
+    .container{
+      max-width:900px;
+      margin:0 auto;
+      padding:30px;
+    }
+
+    h2{
+      color:#5a189a;
+      text-align:center;
+    }
+
+    .card{
+      background:white;
+      border-radius:12px;
+      padding:20px;
+      margin-bottom:20px;
+      box-shadow:0 0 8px rgba(0,0,0,0.05);
+      border-left:5px solid #7b2cbf;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .card h3{
+      margin-top:0;
+      color:#5a189a;
+    }
+
+    .row{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .field{
+      flex:1;
+      min-width:220px;
+    }
+
+    input, textarea{
+      width:100%;
+      padding:8px;
+      border-radius:6px;
+      border:1px solid #ddd;
+      margin-top:5px;
+      font-family:Arial, sans-serif;
+    }
+
+    textarea{
+      resize:vertical;
+      min-height:100px;
+    }
+
+    .contact-info{
+      line-height:1.8;
+    }
+
+    .social{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+    }
+
+    .social-item{
+      flex:1;
+      border:1px solid #ddd;
+      border-radius:10px;
+      padding:12px;
+      text-align:center;
+      cursor:pointer;
+      background:white;
+    }
+
+    .btn-group{
+      display:flex;
+      gap:15px;
+      margin-top:20px;
+      justify-content:center;
+    }
+
+    .btn{
+      padding:10px 18px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      font-size:16px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .primary{
+      background:#7b2cbf;
+      color:white;
+    }
+
+    .secondary{
+      background:#e9ecef;
+    }
+
+    .footer{
+      text-align:center;
+      padding:20px;
+      color:#777;
+    }
+
+    /* ====== ANIMATION: BOUNCE POP-UP ====== */
+    @keyframes cardBounce {
+      0%   { transform: translateY(0) scale(1); }
+      60%  { transform: translateY(-6px) scale(1.03); }
+      80%  { transform: translateY(-3px) scale(1.01); }
+      100% { transform: translateY(-5px) scale(1.02); }
+    }
+
+    @keyframes buttonBounce {
+      0%   { transform: scale(1); }
+      60%  { transform: scale(1.08); }
+      80%  { transform: scale(0.97); }
+      100% { transform: scale(1.03); }
+    }
+
+    /* การ์ดเด้งทั้งกรอบ */
+    .card:hover {
+      animation: cardBounce .35s ease-out forwards;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+    }
+
+    /* ปุ่มทุกปุ่มเด้ง */
+    .btn:hover, .social-item:hover {
+      animation: buttonBounce .30s ease-out forwards;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      border-color:#7b2cbf;
+    }
+    /* ===================================== */
+
+    @media(max-width:900px){
+      .row, .btn-group{flex-direction:column;}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>📞 ติดต่อเรา</h2>
+
+    <div class="card">
+      <h3>📍 ช่องทางติดต่อ</h3>
+      <div class="contact-info">
+        📧 อีเมล: support@ridenow.com <br>
+        📞 โทร: 02-xxx-xxxx <br>
+        🏢 ที่อยู่: มหาวิทยาลัย xxx จังหวัด xxx <br>
+        🕘 เวลาทำการ: จ–ศ 08:00 – 18:00 น.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>💬 ส่งข้อความถึงเรา</h3>
+      <div class="row">
+        <div class="field">
+          ชื่อ-นามสกุล
+          <input type="text" placeholder="กรอกชื่อของคุณ">
+        </div>
+        <div class="field">
+          อีเมล
+          <input type="email" placeholder="example@email.com">
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        ข้อความของคุณ
+        <textarea placeholder="พิมพ์ข้อความที่ต้องการส่ง..."></textarea>
+      </div>
+
+      <button class="btn primary" style="width:100%; margin-top:15px;">
+        ส่งข้อความ
+      </button>
+    </div>
+
+    <div class="card">
+      <h3>🌐 ช่องทางโซเชียล</h3>
+      <div class="social">
+        <div class="social-item">📘 Facebook</div>
+        <div class="social-item">📷 Instagram</div>
+        <div class="social-item">🐦 Twitter</div>
+        <div class="social-item">💬 Line</div>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn secondary" onclick="location.href='index.html'">
+        กลับหน้าหลัก
+      </button>
+    </div>
+  </div>
+
+  <div class="footer">
+    © 2025 UP Shuttle Connect — โปรเจกต์เรียกรถออนไลน์
+  </div>
+
+</body>
+</html>

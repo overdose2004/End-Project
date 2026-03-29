@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หน้าแรก | เรียกรถออนไลน์</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f3eaff;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: bold;
+      color: #7b2cbf;
+    }
+
+    .menu a {
+      margin-left: 20px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 80px 60px;
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 42px;
+      margin-bottom: 15px;
+      color: #5a189a;
+    }
+
+    .hero-text p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .btn-group {
+      margin-top: 25px;
+    }
+
+    /* ====== ปุ่มพื้นฐาน (ใช้ร่วมกันทุกปุ่ม) ====== */
+    .btn {
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .primary {
+      background: #7b2cbf;
+      color: white;
+    }
+
+    .secondary {
+      background: #e9ecef;
+      margin-left: 10px;
+    }
+
+    /* ====== เอฟเฟกต์เด้ง + ยก (Pop-up ทั้งปุ่ม) ====== */
+    @keyframes buttonBounce {
+      0% {
+        transform: translateY(0) scale(1);
+      }
+
+      60% {
+        transform: translateY(-6px) scale(1.03);
+      }
+
+      80% {
+        transform: translateY(-4px) scale(0.99);
+      }
+
+      100% {
+        transform: translateY(-5px) scale(1.02);
+      }
+    }
+
+    .btn:hover {
+      animation: buttonBounce .35s ease-out forwards;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ปุ่ม Login บน Navbar ก็ให้เด้งเหมือนกัน */
+    .login-btn {
+      margin-left: 20px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      background: #7b2cbf;
+      color: white;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .login-btn:hover {
+      animation: buttonBounce .35s ease-out forwards;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ========================================= */
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 40px 60px;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+      border-top: 4px solid #7b2cbf;
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #5a189a;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      color: #777;
+    }
+
+    @media (max-width:900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ====== ทำให้การ์ด 3 อัน เด้งเหมือนปุ่ม ====== */
+    .card {
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    /* ใช้ keyframes เดิมของปุ่ม */
+    .card:hover {
+      animation: buttonBounce .35s ease-out forwards;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ========================================= */
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <div class="logo">UP Shuttle Connect</div>
+    <div class="menu">
+      <a href="#">หน้าแรก</a>
+      <a href="../service/callcar.html">เรียกรถ</a>
+      <a href="../service/contact.html">ติดต่อเรา</a>
+      <button class="login-btn" onclick="location.href='../login/login.html'">
+        เข้าสู่ระบบ
+      </button>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>เรียกรถง่าย ๆ เพียงไม่กี่คลิก</h1>
+      <p>บริการเรียกรถที่รวดเร็ว ปลอดภัย และตรวจสอบราคาได้ก่อนเดินทาง เหมาะสำหรับทั้งนักศึกษาและคนทำงาน</p>
+      <div class="btn-group">
+        <button class="btn primary" onclick="location.href='../service/callcar.html'">
+          เริ่มเรียกรถ
+        </button>
+        <button class="btn secondary" onclick="location.href='../service/howtouse.html'">
+          ดูวิธีใช้งาน
+        </button>
+      </div>
+    </div>
+
+    <img src="https://via.placeholder.com/450x280?text=Ride+Illustration" alt="ride"
+      style="max-width:100%; border-radius:12px;">
+  </section>
+
+  <section class="features">
+    <div class="card">
+      <h3>🚗 เลือกประเภทรถได้</h3>
+      <p>มีทั้งรถเก๋ง, SUV และมอเตอร์ไซค์</p>
+    </div>
+    <div class="card">
+      <h3>📍 ระบุตำแหน่งง่าย</h3>
+      <p>ใส่จุดรับ-ส่งได้อย่างสะดวก</p>
+    </div>
+    <div class="card">
+      <h3>💳 ชำระเงินปลอดภัย</h3>
+      <p>รองรับหลายช่องทางการชำระเงิน</p>
+    </div>
+  </section>
+
+  <div class="footer">© 2025 UP Shuttle Connect — โปรเจกต์เรียกรถออนไลน์</div>
+
+</body>
+
+</html>

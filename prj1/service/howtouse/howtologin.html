@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วิธีใช้งาน | เข้าสู่ระบบ / สมัครสมาชิก</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3eaff;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        h2 {
+            color: #5a189a;
+            text-align: center;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid #7b2cbf;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+
+        .step-card h3 {
+            margin-top: 0;
+            color: #5a189a;
+        }
+
+        .steps {
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: #7b2cbf;
+            font-weight: bold;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+
+        .primary {
+            background: #7b2cbf;
+            color: white;
+        }
+
+        .secondary {
+            background: #e9ecef;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+        }
+
+        /* ====== ANIMATION: BOUNCE POP-UP ====== */
+        @keyframes cardBounce {
+            0% {
+                transform: translateY(0) scale(1);
+            }
+
+            60% {
+                transform: translateY(-6px) scale(1.03);
+            }
+
+            80% {
+                transform: translateY(-3px) scale(1.01);
+            }
+
+            100% {
+                transform: translateY(-5px) scale(1.02);
+            }
+        }
+
+        @keyframes buttonBounce {
+            0% {
+                transform: scale(1);
+            }
+
+            60% {
+                transform: scale(1.08);
+            }
+
+            80% {
+                transform: scale(0.97);
+            }
+
+            100% {
+                transform: scale(1.03);
+            }
+        }
+
+        /* การ์ดเด้ง */
+        .step-card:hover {
+            animation: cardBounce .35s ease-out forwards;
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ปุ่มทุกปุ่มเด้ง */
+        .btn:hover {
+            animation: buttonBounce .30s ease-out forwards;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ===================================== */
+
+        @media(max-width:900px) {
+            .btn-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>📘 วิธีใช้งานเข้าสู่ระบบ</h2>
+
+        <div class="step-card">
+            <h3>🔑 วิธีเข้าสู่ระบบ</h3>
+            <div class="steps">
+                1) คลิกปุ่ม <span class="highlight">“เข้าสู่ระบบ”</span> ที่มุมขวาบนของหน้าแรก <br>
+                2) กรอก <strong>Email</strong> และ <strong>Password</strong> ของคุณ <br>
+                3) คลิกปุ่ม <span class="highlight">“เข้าสู่ระบบ”</span> <br>
+                4) หากข้อมูลถูกต้อง ระบบจะพาคุณไปยังหน้าหลักของผู้ใช้งาน
+            </div>
+        </div>
+
+        <div class="step-card">
+            <h3>📝 วิธีสมัครสมาชิก</h3>
+            <div class="steps">
+                1) คลิกปุ่ม <span class="highlight">“สมัครสมาชิก”</span> ในหน้าเข้าสู่ระบบ <br>
+                2) กรอก <strong>Email</strong> และ <strong>Password</strong> ที่ต้องการใช้ <br>
+                3) กรอกข้อมูลส่วนตัว (ชื่อ, รูปโปรไฟล์ ฯลฯ) <br>
+                4) คลิกปุ่ม <span class="highlight">“ยืนยันการสมัคร”</span> <br>
+                5) เมื่อสำเร็จ คุณสามารถเข้าสู่ระบบได้ทันที
+            </div>
+        </div>
+
+        <div class="step-card">
+            <h3>⚠️ หมายเหตุ</h3>
+            <div class="steps">
+                - ควรใช้รหัสผ่านที่ปลอดภัย (มีตัวอักษร ตัวเลข และสัญลักษณ์) <br>
+                - ห้ามแชร์รหัสผ่านกับผู้อื่น <br>
+                - หากลืมรหัสผ่าน สามารถกด “ลืมรหัสผ่าน” เพื่อรีเซ็ตได้
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn primary" onclick="location.href='/login/login.html'">
+                ไปหน้าเข้าสู่ระบบ
+            </button>
+            <button class="btn secondary" onclick="location.href='/main/main.html'">
+                กลับหน้าหลัก
+            </button>
+        </div>
+    </div>
+
+    <div class="footer">
+        © 2025 UP Shuttle Connect — โปรเจกต์เรียกรถออนไลน์
+    </div>
+
+</body>
+
+</html>

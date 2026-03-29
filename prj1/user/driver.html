@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลผู้ให้บริการรถ | UP Shuttle Connect</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3eaff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .provider-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 460px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #7b2cbf;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin: 10px 0 20px 0;
+            color: #5a189a;
+        }
+
+        .avatar-wrapper {
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #7b2cbf;
+            background: #e9e3ff;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row input {
+            flex: 1;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .primary {
+            background: #7b2cbf;
+            color: white;
+        }
+
+        .secondary {
+            background: #e9ecef;
+        }
+
+        .section-title {
+            text-align: left;
+            font-weight: bold;
+            margin-top: 10px;
+            color: #5a189a;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="provider-card">
+        <div class="logo">UP Shuttle Connect</div>
+        <h2>ข้อมูลผู้ให้บริการรถ</h2>
+
+        <div class="avatar-wrapper">
+            <img src="https://via.placeholder.com/120?text=Driver" id="preview" class="avatar" alt="driver">
+            <div class="hint">เลือกรูปโปรไฟล์คนขับ</div>
+            <input type="file" accept="image/*" onchange="previewImage(event)">
+        </div>
+
+        <div class="section-title">ข้อมูลส่วนบุคคล</div>
+        <div class="row">
+            <input type="text" placeholder="ชื่อ" id="firstName">
+            <input type="text" placeholder="นามสกุล" id="lastName">
+        </div>
+        <input type="email" placeholder="อีเมล" id="email">
+        <input type="tel" placeholder="เบอร์โทรศัพท์" id="phone">
+        <input type="text" placeholder="เลขบัตรประชาชน" id="idCard">
+
+        <div class="section-title">ข้อมูลยานพาหนะ</div>
+        <select id="carType">
+            <option value="sedan">รถเก๋ง</option>
+            <option value="suv">รถ SUV</option>
+            <option value="van">รถตู้</option>
+            <option value="motorcycle">มอเตอร์ไซค์</option>
+        </select>
+        <input type="text" placeholder="ยี่ห้อรถ (เช่น Toyota)" id="carBrand">
+        <input type="text" placeholder="รุ่นรถ (เช่น Altis)" id="carModel">
+        <input type="text" placeholder="ทะเบียนรถ" id="plate">
+
+        <div class="section-title">เอกสาร (อัปโหลด)</div>
+        <input type="file" accept="image/*,application/pdf" id="license">
+        <div class="hint">แนบใบขับขี่หรือเอกสารยืนยันตัวตน</div>
+
+        <textarea placeholder="หมายเหตุเพิ่มเติม (ไม่บังคับ)" id="note"></textarea>
+
+        <button class="btn primary" onclick="saveProvider()">บันทึกข้อมูล</button>
+        <button class="btn secondary" onclick="location.href='index.html'">กลับหน้าหลัก</button>
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function () {
+                document.getElementById('preview').src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function saveProvider() {
+            const firstName = document.getElementById("firstName").value;
+            const lastName = document.getElementById("lastName").value;
+            const email = document.getElementById("email").value;
+            const plate = document.getElementById("plate").value;
+
+            if (!firstName || !lastName || !email || !plate) {
+                alert("กรุณากรอก ชื่อ, นามสกุล, อีเมล และทะเบียนรถ ให้ครบ");
+                return;
+            }
+
+            alert("บันทึกข้อมูลผู้ให้บริการสำเร็จ (ตัวอย่าง)");
+            // สามารถส่งข้อมูลไปยัง Backend ได้ในขั้นตอนถัดไป
+        }
+    </script>
+</body>
+
+</html>

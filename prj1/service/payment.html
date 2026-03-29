@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ชำระเงิน | RideNow</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f0ff;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        h2 {
+            margin-top: 0;
+            color: #5a189a;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+        }
+
+        .summary {
+            line-height: 1.8;
+        }
+
+        .price {
+            font-size: 22px;
+            font-weight: bold;
+            color: #7b2cbf;
+        }
+
+        .pay-method {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .method {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+        }
+
+        @keyframes methodBounce {
+            0% { transform: scale(1); }
+            60% { transform: scale(1.06); }
+            80% { transform: scale(0.97); }
+            100% { transform: scale(1.03); }
+        }
+
+        .method:hover {
+            border-color: #7b2cbf;
+            animation: methodBounce .35s ease-out forwards;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .method.selected {
+            border-color: #7b2cbf;
+            background: #f3e8ff;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-primary {
+            margin-top: 15px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #7b2cbf;
+            color: white;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .btn-secondary {
+            margin-top: 10px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #e9ecef;
+            width: 100%;
+        }
+
+        .tooltip-wrapper {
+            position: relative;
+        }
+
+        .tooltip {
+            visibility: hidden;
+            opacity: 0;
+            position: absolute;
+            bottom: 110%;
+            left: 50%;
+            transform: translateX(-50%) scale(0.5);
+            background: #5a189a;
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 13px;
+            white-space: nowrap;
+            transition: opacity .15s ease;
+        }
+
+        .tooltip::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-width: 6px;
+            border-style: solid;
+            border-color: #5a189a transparent transparent transparent;
+        }
+
+        @keyframes bounceUp {
+            0% { transform: translateX(-50%) scale(0.5); }
+            60% { transform: translateX(-50%) scale(1.1); }
+            80% { transform: translateX(-50%) scale(0.95); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        .tooltip-wrapper:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+            animation: bounceUp .35s ease-out forwards;
+        }
+
+        @media(max-width:900px) {
+            .pay-method {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>ชำระเงิน</h2>
+
+        <!-- สรุปการเดินทาง -->
+        <div class="card">
+            <h3>สรุปการเดินทาง</h3>
+            <div class="summary">
+                <strong>คนขับ:</strong> ธนกฤต วงษ์ดี (รถเก๋ง) <br>
+                <strong>ทะเบียน:</strong> กข 1234 <br>
+                <strong>จาก:</strong> มหาวิทยาลัย <br>
+                <strong>ไป:</strong> หอพัก <br>
+                <strong>ระยะทาง:</strong> 5.2 กม. <br>
+                <strong>เวลาโดยประมาณ:</strong> 12 นาที <br>
+                <strong>ราคาโดยประมาณ:</strong>
+                <span class="price">฿95</span>
+            </div>
+        </div>
+
+        <!-- วิธีชำระเงิน -->
+        <div class="card">
+            <h3>เลือกวิธีชำระเงิน</h3>
+            <div class="pay-method">
+                <div class="method">📱 พร้อมเพย์</div>
+                <div class="method">💳 TrueMoney Wallet</div>
+                <div class="method">💵 เงินสด</div>
+            </div>
+        </div>
+
+        <!-- ปุ่มยืนยัน -->
+        <div class="tooltip-wrapper">
+            <div class="tooltip">
+                กดยืนยันเพื่อชำระเงินและเรียกรถทันที
+            </div>
+            <button class="btn-primary" id="confirmBtn">
+                ยืนยันการชำระเงิน
+            </button>
+        </div>
+
+        <button class="btn-secondary" onclick="location.href='callcar.html'">
+            ย้อนกลับ
+        </button>
+
+    </div>
+
+    <script>
+        const methods = document.querySelectorAll('.method');
+        const confirmBtn = document.getElementById('confirmBtn');
+
+        methods.forEach(m => {
+            m.addEventListener('click', () => {
+                methods.forEach(x => x.classList.remove('selected'));
+                m.classList.add('selected');
+            });
+        });
+
+        confirmBtn.addEventListener('click', () => {
+            const selected = document.querySelector('.method.selected');
+
+            if (!selected) {
+                alert("กรุณาเลือกวิธีชำระเงินก่อน");
+                return;
+            }
+
+            alert("เลือกชำระผ่าน " + selected.textContent.trim() + " สำเร็จ 🎉");
+        });
+    </script>
+
+</body>
+</html>

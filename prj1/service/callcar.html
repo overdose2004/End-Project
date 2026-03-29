@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เรียกรถ | เลือกคนขับ</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f6fa;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .search-box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+            margin-bottom: 25px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .field {
+            flex: 1;
+            min-width: 220px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            margin-top: 5px;
+        }
+
+        .btn {
+            margin-top: 15px;
+            padding: 10px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            background: #7b2cbf;
+            color: white;
+        }
+
+        .driver-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* ======== การ์ดคนขับ + เอฟเฟกต์เด้ง ======== */
+        .driver-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.05);
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+
+        @keyframes cardBounce {
+            0% {
+                transform: scale(1);
+            }
+
+            60% {
+                transform: scale(1.05);
+            }
+
+            80% {
+                transform: scale(0.98);
+            }
+
+            100% {
+                transform: scale(1.02);
+            }
+        }
+
+        .driver-card:hover {
+            animation: cardBounce .35s ease-out forwards;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        /* ========================================= */
+
+        .driver-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #ddd;
+        }
+
+        .info {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .plate {
+            font-weight: bold;
+            color: #7b2cbf;
+        }
+
+        .choose-btn {
+            margin-top: 10px;
+            padding: 8px;
+            border: none;
+            border-radius: 6px;
+            background: #7b2cbf;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        @media(max-width:900px) {
+            .driver-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h2>เรียกรถ – เลือกคนขับ</h2>
+
+        <div class="search-box">
+            <div class="row">
+                <div class="field">
+                    จุดรับ
+                    <input type="text" placeholder="เช่น มหาวิทยาลัย">
+                </div>
+                <div class="field">
+                    จุดส่ง
+                    <input type="text" placeholder="เช่น หอพัก">
+                </div>
+                <div class="field">
+                    ชนิดรถ
+                    <select>
+                        <option>รถเก๋ง</option>
+                        <option>SUV</option>
+                        <option>รถตู้</option>
+                        <option>มอเตอร์ไซค์</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn">ค้นหาคนขับ</button>
+        </div>
+
+        <h3>ตัวเลือกคนขับใกล้คุณ</h3>
+        <div class="driver-list">
+
+            <div class="driver-card">
+                <div class="driver-header">
+                    <div class="avatar"></div>
+                    <div>
+                        <strong>นาย ธนกฤต วงษ์ดี</strong><br>
+                        อายุ 32 ปี • เพศชาย
+                    </div>
+                </div>
+                <div class="info">
+                    ชนิดรถ: รถเก๋ง (Toyota Altis)<br>
+                    ทะเบียน: <span class="plate">กข 1234</span><br>
+                    ระยะห่าง: 1.2 กม. (≈ 3 นาที)
+                </div>
+                <button class="choose-btn">เลือกคนขับ</button>
+            </div>
+
+            <div class="driver-card">
+                <div class="driver-header">
+                    <div class="avatar"></div>
+                    <div>
+                        <strong>น.ส. พิมพ์ชนก แสงใส</strong><br>
+                        อายุ 27 ปี • เพศหญิง
+                    </div>
+                </div>
+                <div class="info">
+                    ชนิดรถ: SUV (Honda HR-V)<br>
+                    ทะเบียน: <span class="plate">ขน 4567</span><br>
+                    ระยะห่าง: 2.5 กม. (≈ 6 นาที)
+                </div>
+                <button class="choose-btn">เลือกคนขับ</button>
+            </div>
+
+            <div class="driver-card">
+                <div class="driver-header">
+                    <div class="avatar"></div>
+                    <div>
+                        <strong>นาย กิตติพงษ์ ศรีทอง</strong><br>
+                        อายุ 40 ปี • เพศชาย
+                    </div>
+                </div>
+                <div class="info">
+                    ชนิดรถ: รถตู้<br>
+                    ทะเบียน: <span class="plate">นง 7890</span><br>
+                    ระยะห่าง: 3.1 กม. (≈ 8 นาที)
+                </div>
+                <button class="choose-btn">เลือกคนขับ</button>
+            </div>
+
+        </div>
+    </div>
+</body>
+
+</html>

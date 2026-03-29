@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ข้อมูลผู้ใช้ | UP Shuttle Connect</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3eaff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 420px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #7b2cbf;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            margin: 10px 0 20px 0;
+            color: #5a189a;
+        }
+
+        .avatar-wrapper {
+            margin-bottom: 15px;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #7b2cbf;
+            background: #e9e3ff;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row input {
+            flex: 1;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .primary {
+            background: #7b2cbf;
+            color: white;
+        }
+
+        .secondary {
+            background: #e9ecef;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="profile-card">
+        <div class="logo">UP Shuttle Connect</div>
+        <h2>ข้อมูลผู้ใช้</h2>
+
+        <div class="avatar-wrapper">
+            <img src="https://via.placeholder.com/120?text=User" id="preview" class="avatar" alt="user">
+            <div class="hint">คลิกเลือกไฟล์เพื่อเปลี่ยนรูปโปรไฟล์</div>
+            <input type="file" accept="image/*" onchange="previewImage(event)">
+        </div>
+
+        <div class="row">
+            <input type="text" placeholder="ชื่อ" id="firstName">
+            <input type="text" placeholder="นามสกุล" id="lastName">
+        </div>
+
+        <input type="email" placeholder="อีเมล" id="email">
+        <input type="tel" placeholder="เบอร์โทรศัพท์" id="phone">
+
+        <select id="role">
+            <option value="student">นักศึกษา</option>
+            <option value="professor.">อาจารย์</option>
+            <option value="staff">บุคลากร</option>
+            <option value="other">อื่น ๆ</option>
+        </select>
+
+        <button class="btn primary" onclick="saveProfile()">บันทึกข้อมูล</button>
+        <button class="btn secondary" onclick="location.href='index.html'">กลับหน้าหลัก</button>
+    </div>
+
+    <script>
+        function previewImage(event) {
+            const reader = new FileReader();
+            reader.onload = function () {
+                const output = document.getElementById('preview');
+                output.src = reader.result;
+            };
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        function saveProfile() {
+            const firstName = document.getElementById("firstName").value;
+            const lastName = document.getElementById("lastName").value;
+            const email = document.getElementById("email").value;
+
+            if (!firstName || !lastName || !email) {
+                alert("กรุณากรอก ชื่อ, นามสกุล และอีเมล ให้ครบ");
+                return;
+            }
+
+            alert("บันทึกข้อมูลสำเร็จ (ตัวอย่าง)");
+            // สามารถส่งข้อมูลไปยัง Backend ได้ในขั้นตอนถัดไป
+        }
+    </script>
+</body>
+
+</html>

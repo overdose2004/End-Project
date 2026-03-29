@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ | UP Shuttle Connect</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3eaff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .login-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 340px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #7b2cbf;
+            margin-bottom: 15px;
+        }
+
+        h2 {
+            margin: 10px 0 20px 0;
+            color: #5a189a;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .primary {
+            background: #7b2cbf;
+            color: white;
+        }
+
+        .secondary {
+            background: #e9ecef;
+        }
+
+        .links {
+            margin-top: 12px;
+            font-size: 14px;
+        }
+
+        .links a {
+            color: #7b2cbf;
+            text-decoration: none;
+            margin: 0 5px;
+        }
+
+        #fb-profile {
+            margin-top: 15px;
+            display: none;
+        }
+
+        #fb-profile img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <div class="logo">UP Shuttle Connect</div>
+        <h2>เข้าสู่ระบบ</h2>
+
+        <input type="text" placeholder="อีเมลหรือชื่อผู้ใช้" id="username">
+        <input type="password" placeholder="รหัสผ่าน" id="password">
+
+        <button class="btn primary" onclick="login()">เข้าสู่ระบบ</button>
+
+        <button class="btn" style="background:#1877f2; color:white; margin-top:8px;"
+            onclick="facebookLogin()">
+            เข้าสู่ระบบด้วย Facebook
+        </button>
+
+        <button class="btn secondary" onclick="location.href='../main/main.html'">
+            กลับหน้าหลัก
+        </button>
+
+        <div class="links">
+            <a href="#">ลืมรหัสผ่าน?</a> |
+            <a href="register.html">สมัครสมาชิก</a>
+        </div>
+
+        <!-- ส่วนแสดงโปรไฟล์ Facebook -->
+        <div id="fb-profile">
+            <img id="fb-pic" src="" alt="profile">
+            <div id="fb-name"></div>
+        </div>
+    </div>
+
+    <!-- Facebook SDK -->
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous"
+        src="https://connect.facebook.net/th_TH/sdk.js"></script>
+
+    <script>
+        window.fbAsyncInit = function () {
+            FB.init({
+                appId: "26687914657463271", // ← App ID ของคุณ
+                cookie: true,
+                xfbml: true,
+                version: "v16.0"
+            });
+        };
+
+        // ====== ล็อกอินปกติ ======
+        function login() {
+            let user = document.getElementById("username").value;
+            let pass = document.getElementById("password").value;
+
+            if (user === "" || pass === "") {
+                alert("กรุณากรอกข้อมูลให้ครบ");
+                return;
+            }
+
+            alert("เข้าสู่ระบบสำเร็จ (ตัวอย่าง)");
+            window.location.href = "../service/callcar.html";
+        }
+
+        // ====== ล็อกอินด้วย Facebook + ดึงชื่อ/รูป ======
+        function facebookLogin() {
+            FB.login(function (response) {
+                if (response.authResponse) {
+                    // ดึงข้อมูลผู้ใช้
+                    FB.api('/me', { fields: 'name,picture' }, function (res) {
+                        document.getElementById("fb-profile").style.display = "block";
+                        document.getElementById("fb-name").innerText = res.name;
+                        document.getElementById("fb-pic").src = res.picture.data.url;
+
+                        alert("เข้าสู่ระบบด้วย Facebook สำเร็จ!");
+                        // ไปหน้าถัดไป
+                        window.location.href = "../service/callcar.html";
+                    });
+                } else {
+                    alert("ยกเลิกการเข้าสู่ระบบ");
+                }
+            }, { scope: "public_profile,email" });
+        }
+    </script>
+
+</body>
+</html>

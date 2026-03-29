@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ประวัติการใช้งาน | UP Shuttle Connect</title>
+  <style>
+    body{
+      margin:0;
+      font-family:Arial, sans-serif;
+      background:#f3eaff;
+    }
+
+    .container{
+      max-width:1000px;
+      margin:0 auto;
+      padding:30px;
+    }
+
+    h2{
+      color:#5a189a;
+      text-align:center;
+    }
+
+    .card{
+      background:white;
+      border-radius:12px;
+      padding:20px;
+      margin-bottom:15px;
+      box-shadow:0 0 8px rgba(0,0,0,0.05);
+      border-left:5px solid #7b2cbf;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .card h3{
+      margin-top:0;
+      color:#5a189a;
+    }
+
+    .history-item{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .details{
+      line-height:1.7;
+      color:#555;
+    }
+
+    .status{
+      font-weight:bold;
+    }
+
+    .success{ color:#2b9348; }
+    .pending{ color:#ff9500; }
+    .cancel{ color:#d90429; }
+
+    .badge{
+      padding:5px 10px;
+      border-radius:20px;
+      font-size:13px;
+      background:#f3eaff;
+      color:#7b2cbf;
+    }
+
+    .btn{
+      padding:8px 14px;
+      border:none;
+      border-radius:6px;
+      cursor:pointer;
+      font-size:14px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .primary{
+      background:#7b2cbf;
+      color:white;
+    }
+
+    .secondary{
+      background:#e9ecef;
+    }
+
+    .btn-group{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .filter-bar{
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    .footer{
+      text-align:center;
+      padding:20px;
+      color:#777;
+    }
+
+    /* ====== POP-UP / BOUNCE แบบเดิม ====== */
+    @keyframes cardBounce {
+      0%   { transform: translateY(0) scale(1); }
+      60%  { transform: translateY(-6px) scale(1.03); }
+      80%  { transform: translateY(-3px) scale(1.01); }
+      100% { transform: translateY(-5px) scale(1.02); }
+    }
+
+    @keyframes buttonBounce {
+      0%   { transform: scale(1); }
+      60%  { transform: scale(1.08); }
+      80%  { transform: scale(0.97); }
+      100% { transform: scale(1.03); }
+    }
+
+    /* การ์ดเด้งทั้งกรอบ */
+    .card:hover{
+      animation: cardBounce .35s ease-out forwards;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.15);
+    }
+
+    /* ปุ่มทุกปุ่มเด้ง */
+    .btn:hover{
+      animation: buttonBounce .30s ease-out forwards;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    /* ===================================== */
+
+    @media(max-width:900px){
+      .history-item{flex-direction:column; align-items:flex-start;}
+      .btn-group{width:100%;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>📜 ประวัติการใช้งาน</h2>
+
+  <!-- ตัวกรอง -->
+  <div class="filter-bar">
+    <button class="btn secondary">ทั้งหมด</button>
+    <button class="btn secondary">สำเร็จ</button>
+    <button class="btn secondary">กำลังดำเนินการ</button>
+    <button class="btn secondary">ยกเลิก</button>
+  </div>
+
+  <!-- รายการที่ 1 -->
+  <div class="card">
+    <h3>🚗 การเดินทาง #001</h3>
+    <div class="history-item">
+      <div class="details">
+        <strong>คนขับ:</strong> ธนกฤต วงษ์ดี (รถเก๋ง) <br>
+        <strong>จาก:</strong> มหาวิทยาลัย <br>
+        <strong>ไป:</strong> หอพัก <br>
+        <strong>วันที่:</strong> 5 ก.พ. 2025 | 18:20 น. <br>
+        <strong>ราคา:</strong> ฿95  
+        <span class="badge">ชำระด้วยบัตร</span>
+      </div>
+      <div class="btn-group">
+        <button class="btn primary">ดูรายละเอียด</button>
+        <button class="btn secondary">ให้คะแนน</button>
+      </div>
+    </div>
+    <div class="status success">สถานะ: สำเร็จ</div>
+  </div>
+
+  <!-- รายการที่ 2 -->
+  <div class="card">
+    <h3>🛵 การเดินทาง #002</h3>
+    <div class="history-item">
+      <div class="details">
+        <strong>คนขับ:</strong> พิมพ์ชนก แสงใส (มอเตอร์ไซค์) <br>
+        <strong>จาก:</strong> หอพัก <br>
+        <strong>ไป:</strong> ห้างสรรพสินค้า <br>
+        <strong>วันที่:</strong> 3 ก.พ. 2025 | 09:10 น. <br>
+        <strong>ราคา:</strong> ฿45  
+        <span class="badge">เงินสด</span>
+      </div>
+      <div class="btn-group">
+        <button class="btn primary">ดูรายละเอียด</button>
+      </div>
+    </div>
+    <div class="status pending">สถานะ: กำลังดำเนินการ</div>
+  </div>
+
+  <!-- รายการที่ 3 -->
+  <div class="card">
+    <h3>🚐 การเดินทาง #003</h3>
+    <div class="history-item">
+      <div class="details">
+        <strong>คนขับ:</strong> กิตติพงษ์ ศรีทอง (รถตู้) <br>
+        <strong>จาก:</strong> บ้าน <br>
+        <strong>ไป:</strong> สนามบิน <br>
+        <strong>วันที่:</strong> 1 ก.พ. 2025 | 05:30 น. <br>
+        <strong>ราคา:</strong> ฿320  
+        <span class="badge">E-Wallet</span>
+      </div>
+      <div class="btn-group">
+        <button class="btn primary">ดูรายละเอียด</button>
+        <button class="btn secondary">จองอีกครั้ง</button>
+      </div>
+    </div>
+    <div class="status cancel">สถานะ: ยกเลิก</div>
+  </div>
+
+  <div class="btn-group" style="justify-content:center; margin-top:20px;">
+    <button class="btn secondary" onclick="location.href='index.html'">
+      กลับหน้าหลัก
+    </button>
+  </div>
+</div>
+
+<div class="footer">
+  © 2025 UP Shuttle Connect — โปรเจกต์เรียกรถออนไลน์
+</div>
+
+</body>
+</html>
